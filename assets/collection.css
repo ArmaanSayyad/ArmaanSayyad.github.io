@@ -1,0 +1,78 @@
+/* Content views shared by all three materials. */
+[hidden]{display:none!important}
+.sand-home{position:relative;min-height:inherit}
+.sand .showing-section{min-height:calc(100svh - 210px)}
+.site-section{position:relative;padding:52px 0 85px;max-width:1160px;outline:none}
+.site-section h2{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(65px,6.6vw,102px);font-weight:400;line-height:.98;letter-spacing:-.03em;margin-bottom:27px}
+.site-section .profile-lead{max-width:750px}
+.site-header nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:8px}
+.site-header nav{font-size:15px;gap:clamp(20px,2.5vw,42px)}
+.site-section .about-columns{max-width:1080px}
+.site-section .project-list{max-width:900px}
+.work-experiments{margin-top:65px}
+.work-experiments>h3{font-family:'Instrument Serif',Georgia,serif;font-size:44px;font-weight:400;letter-spacing:-.025em;margin:0 0 27px}
+.repo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.repo-card{display:flex;flex-direction:column;border-top:1px solid #9d957c77;padding:20px 0 0;min-width:0}
+.repo-tag{font-size:10px;line-height:1.6;color:#6e6b5c}
+.repo-card h4{font-size:23px;font-weight:500;letter-spacing:-.035em;margin:14px 0 12px}
+.repo-card>p:not(.repo-tag){font-size:15px;line-height:1.75;color:#5f5d50;margin-bottom:23px}
+.repo-card>a{align-self:flex-start;font-size:12px;border-bottom:1px solid #8d8773;padding-bottom:5px;margin-top:auto}
+.earlier-work{margin-top:65px;max-width:900px}
+.earlier-work>div{border-top:1px solid #9d957c77;padding:22px 0}
+.earlier-work h3{font-size:23px;letter-spacing:-.025em;font-weight:500;margin:0 0 12px}
+.earlier-work p:not(.profile-kicker){font-size:16px;line-height:1.75;color:#5f5d50;max-width:740px}
+.draft-caption{font-size:13px;line-height:1.6;color:#716d5b;margin-top:24px}
+.notes-list{max-width:900px;margin-top:35px}
+.writing-note{border-top:1px solid #9d957c77}
+.writing-note:last-child{border-bottom:1px solid #9d957c77}
+.writing-note summary{display:grid;grid-template-columns:24px 1fr 24px;gap:23px;padding:27px 0;cursor:pointer;list-style:none}
+.writing-note summary::-webkit-details-marker{display:none}
+.writing-note summary:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+.note-number{font-size:11px;color:#706b5a;line-height:1.7}
+.note-topic{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#706b5a;display:block;margin-bottom:12px}
+.writing-note h3{font-family:'Instrument Serif',Georgia,serif;font-size:35px;font-weight:400;letter-spacing:-.02em;margin:0 0 9px;line-height:1.15}
+.writing-note summary p{font-size:15px;line-height:1.6;color:#696554}
+.note-expand{font-size:23px;font-weight:400;justify-self:end;align-self:center;transition:transform .2s}
+.writing-note[open] .note-expand{transform:rotate(45deg)}
+.note-body{padding:0 48px 30px;max-width:800px;font-size:17px;line-height:1.8;color:#535345}
+.note-body p+p{margin-top:17px}
+.note-body .note-draft-label{font-size:11px;color:#77715f;letter-spacing:.03em}
+.profile-notes .notes-writing-link{margin-top:32px}
+.taste-intro{display:grid;grid-template-columns:1.2fr 1fr;column-gap:7%;align-items:end}
+.taste-intro .profile-kicker{grid-column:1/-1}
+.taste-intro h2{margin-bottom:0}
+.taste-intro h2 em{font-weight:400}
+.taste-intro .profile-lead{font-size:18px;max-width:350px;line-height:1.65;padding-bottom:5px}
+.taste-toolbar{margin:44px 0 27px;display:flex;align-items:center;justify-content:space-between;gap:25px;border-bottom:1px solid #9d957c66;padding-bottom:15px}
+.taste-filters{display:flex;gap:23px;font-size:13px;align-items:center}
+.taste-filters button{min-height:44px;white-space:nowrap;color:#6c685a}
+.taste-filters button[aria-pressed="true"]{color:#24251d;text-decoration:underline;text-underline-offset:7px}
+.taste-filters span{font-size:9px;margin-left:4px;color:#817c6d;vertical-align:super}
+.taste-sample{font-size:11px;color:#77715f;max-width:235px;line-height:1.6;text-align:right}
+.taste-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 23px}
+.taste-card{display:block;min-width:0}
+.taste-image{aspect-ratio:3/2;overflow:hidden;position:relative;border-radius:3px;background:#e9e6db}
+.taste-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}
+.taste-card:hover img,.taste-card:focus-visible img{transform:scale(1.035)}
+.taste-open{position:absolute;right:12px;bottom:12px;background:#fffdf4;color:#24251d;padding:8px 13px;border-radius:20px;font-size:11px;opacity:0;transition:opacity .2s}
+.taste-card:hover .taste-open,.taste-card:focus-visible .taste-open{opacity:1}
+.taste-caption{margin-top:17px}
+.taste-category{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:#77715f;margin-bottom:9px}
+.taste-caption h3{display:flex;align-items:baseline;gap:10px;font-size:21px;font-weight:500;letter-spacing:-.025em;margin:0 0 9px}
+.taste-caption h3>span:first-child{font-size:10px;letter-spacing:0;color:#77715f}
+.taste-caption .taste-arrow{font-size:15px;margin-left:auto;color:#77715f}
+.taste-caption>p:last-child{font-size:13px;line-height:1.65;color:#6a6658;max-width:310px}
+.taste-count{margin-top:40px;padding-top:19px;border-top:1px solid #9d957c66;color:#77715f;font-size:11px}
+/* Paper sheets retain these positions even while hidden beneath other sheets. */
+.note-page[data-note="taste"] .note-content{max-width:1160px;bottom:120px}
+.note-page[data-note="notes"] .note-content{bottom:145px}
+.note-content .taste-intro h2{font-size:clamp(58px,5.6vw,85px);margin-bottom:0}
+.note-content .profile-notes>h2{font-size:clamp(58px,5.7vw,87px)}
+.note-content .taste-intro .profile-lead{font-size:17px}
+.note-content .taste-toolbar{margin-top:30px}
+.note-content .taste-grid{gap:35px 21px}
+.note-content .taste-caption h3{font-size:20px}
+.note-content .taste-caption>p:last-child{font-size:12px}
+@media(max-width:1000px){.site-header nav{gap:24px}.repo-grid{grid-template-columns:1fr}.repo-card{padding-bottom:12px}.repo-card>p:not(.repo-tag){max-width:650px}.taste-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.taste-intro{gap:30px}.taste-intro .profile-kicker{margin-bottom:0}.taste-intro .profile-lead{font-size:16px}.taste-toolbar{align-items:flex-start;gap:18px}.taste-sample{max-width:190px}.note-content .taste-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sand .site-header{align-items:flex-start;flex-direction:column;padding:25px 0 9px;gap:12px;min-height:118px}.sand .site-header nav{justify-content:space-between;width:100%;font-size:13px;gap:13px}.site-section{padding:32px 0 55px}.site-section h2{font-size:clamp(48px,12.5vw,70px)}.site-section .profile-lead{font-size:19px}.site-section .about-columns{grid-template-columns:1fr;gap:30px}.work-experiments,.earlier-work{margin-top:45px}.work-experiments>h3{font-size:36px}.repo-grid{gap:24px}.repo-card h4{font-size:23px}.taste-intro{display:block}.taste-intro .profile-kicker{margin-bottom:23px}.taste-intro .profile-lead{font-size:16px;margin-top:24px}.taste-intro .profile-lead br{display:none}.taste-toolbar{display:block;margin-top:26px}.taste-filters{gap:22px;font-size:12px}.taste-sample{text-align:left;max-width:none;margin-top:13px}.taste-grid,.note-content .taste-grid{grid-template-columns:1fr;gap:33px}.taste-category{font-size:9px}.taste-caption h3{font-size:22px}.taste-caption>p:last-child,.note-content .taste-caption>p:last-child{font-size:13px;max-width:none}.taste-open{opacity:1}.note-content .taste-intro h2,.note-content .profile-notes>h2{font-size:46px}.note-page[data-note="taste"] .note-content{bottom:110px}.note-content .taste-intro .profile-lead{font-size:16px}.writing-note summary{grid-template-columns:17px 1fr 15px;gap:12px;padding:24px 0}.writing-note h3{font-size:29px}.writing-note summary p{font-size:14px}.note-body{padding:0 0 25px 29px;font-size:16px}.deck-header nav{gap:24px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.taste-card:hover img{transform:none}}
