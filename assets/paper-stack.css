@@ -64,3 +64,8 @@
 .fold-grip{pointer-events:all;cursor:grab;touch-action:none}
 .fold-grip:active{cursor:grabbing}
 @media(max-width:600px){.has-history .deck-header{display:none}}
+
+/* The personal collection line carries the former wordmark's serif identity. */
+.note-home-content .profile-kicker{font-family:'Instrument Serif',Georgia,serif;font-size:27px;font-weight:400;letter-spacing:-.035em;text-transform:none;line-height:1.25}
+.deck-header nav{margin-left:auto}
+@media(max-width:600px){.note-home-content .profile-kicker{font-size:22px;max-width:none}}
