@@ -66,6 +66,14 @@
 @media(max-width:600px){.has-history .deck-header{display:none}}
 
 /* The personal collection line carries the former wordmark's serif identity. */
-.note-home-content .profile-kicker{font-family:'Instrument Serif',Georgia,serif;font-size:27px;font-weight:400;letter-spacing:-.035em;text-transform:none;line-height:1.25}
+.note-home-content .profile-kicker{font-family:'Instrument Serif',Georgia,serif;font-size:27px;font-weight:400;letter-spacing:normal;text-transform:none;line-height:1.25;color:inherit}
 .deck-header nav{margin-left:auto}
 @media(max-width:600px){.note-home-content .profile-kicker{font-size:22px;max-width:none}}
+
+/* One shared edge and explicit rhythm, independent of inherited paragraph margins. */
+.note-home-content{display:flex;flex-direction:column;align-items:flex-start;gap:24px;text-align:left}
+.note-home-content>*{flex-shrink:0}
+.note-home-content>.profile-kicker,.note-home-content>h1,.note-home-content>.note-intro{margin:0}
+.note-home-content>.note-intro{line-height:1.4}
+.note-home-content>.note-home-links{margin:12px 0 0}
+@media(max-width:600px){.note-home-content{gap:20px}.note-home-content>.note-home-links{margin-top:8px}}
