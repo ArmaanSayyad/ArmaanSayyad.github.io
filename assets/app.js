@@ -5,24 +5,26 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const lerp = (a, b, t) => a + (b - a) * t;
+  const motionButton = document.querySelector('.motion-button');
   let userPaused = false;
-  try { userPaused = sessionStorage.getItem('armaan-motion') === 'paused'; } catch (_) { /* Storage is optional. */ }
+  // Archived studies still have a toggle; the selected site follows the OS preference.
+  if (motionButton) {
+    try { userPaused = sessionStorage.getItem('armaan-motion') === 'paused'; } catch (_) { /* Storage is optional. */ }
+  }
   let motion = !reduce.matches && !userPaused;
   let effect = null;
-  const motionButton = document.querySelector('.motion-button');
   function updateMotion() {
     motion = !reduce.matches && !userPaused;
-    motionButton.textContent = motion ? 'Pause motion' : 'Enable motion';
-    motionButton.setAttribute('aria-pressed', String(!motion));
-    // An explicit click can enable motion even when the OS prefers less motion.
-    if (reduce.matches && !userPaused && motionButton.dataset.override === 'true') motion = true;
-    motionButton.textContent = motion ? 'Pause motion' : 'Enable motion';
-    motionButton.setAttribute('aria-pressed', String(!motion));
-    motionButton.setAttribute('aria-label', motion ? 'Pause decorative motion' : 'Enable decorative motion');
+    if (motionButton) {
+      if (reduce.matches && !userPaused && motionButton.dataset.override === 'true') motion = true;
+      motionButton.textContent = motion ? 'Pause motion' : 'Enable motion';
+      motionButton.setAttribute('aria-pressed', String(!motion));
+      motionButton.setAttribute('aria-label', motion ? 'Pause decorative motion' : 'Enable decorative motion');
+    }
     document.body.classList.toggle('motion-paused', !motion);
     effect?.setMotion(motion);
   }
-  motionButton.addEventListener('click', () => {
+  motionButton?.addEventListener('click', () => {
     if (!motion) {
       userPaused = false;
       motionButton.dataset.override = 'true';
@@ -33,7 +35,10 @@
     try { sessionStorage.setItem('armaan-motion', userPaused ? 'paused' : 'enabled'); } catch (_) { /* Storage is optional. */ }
     updateMotion();
   });
-  reduce.addEventListener('change', () => { delete motionButton.dataset.override; updateMotion(); });
+  reduce.addEventListener('change', () => {
+    if (motionButton) delete motionButton.dataset.override;
+    updateMotion();
+  });
 
   // Animate only while the interaction is changing; stop work in background tabs.
   function animation(draw) {
@@ -505,7 +510,7 @@
     syncHash();
   }).catch(error => {
     console.error('The decorative interaction could not start.', error);
-    motionButton.hidden = true;
+    if (motionButton) motionButton.hidden = true;
   });
   updateMotion();
 })();

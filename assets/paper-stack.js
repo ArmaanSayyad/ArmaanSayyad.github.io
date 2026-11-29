@@ -99,7 +99,7 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
       const limit = lerp(w / cutX + h / cutY - 1, 1, p);
       const { polygon, edge } = clipSheet(a, b, limit);
       pages[i].style.clipPath = polygon.length >= 3 ? `polygon(${polygon.map(v => `${v[0]}px ${v[1]}px`).join(',')})` : 'polygon(0 0,0 0,0 0)';
-      pages[i].dataset.peel = p.toFixed(4);
+      pages[i].dataset.peel = p.toFixed(6);
       pages[i].querySelector('.note-content').style.visibility = p > .995 ? 'hidden' : 'visible';
       const ribbon = ribbons[i];
       if (edge.length !== 2 || (i === pages.length - 1 && p === 0)) { ribbon.group.style.display = 'none'; continue; }
@@ -109,17 +109,20 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
       const length = Math.hypot(a, b) || 1, nx = a / length, ny = b / length;
       const edgeLength = Math.hypot(bPoint[0] - aPoint[0], bPoint[1] - aPoint[1]);
       // Keep a visible turned-back face, tucked into the neighboring folds.
-      const lift = Math.min(w <= 600 ? 100 : 140, Math.max(28, edgeLength * .30));
+      const flex = Math.sin(p * Math.PI);
+      const lift = Math.min(w <= 600 ? 100 : 140, Math.max(28, edgeLength * .30)) * (1 + flex * .28);
       const turn = Math.cos(p * Math.PI);
       const tip = [mid[0] - nx * lift * turn, mid[1] - ny * lift * turn];
-      const bend = 6 + Math.sin(p * Math.PI) * 14;
-      const round = 8 + Math.sin(p * Math.PI) * 12;
+      const bend = 6 + flex * 20;
+      const round = 8 + flex * 15;
       const beforeTip = [lerp(bPoint[0], tip[0], .86), lerp(bPoint[1], tip[1], .86)];
       const afterTip = [lerp(tip[0], aPoint[0], .14), lerp(tip[1], aPoint[1], .14)];
       const path = `M ${aPoint[0]} ${aPoint[1]} Q ${mid[0] + nx * bend} ${mid[1] + ny * bend} ${bPoint[0]} ${bPoint[1]} Q ${lerp(bPoint[0], tip[0], .58) - nx * round} ${lerp(bPoint[1], tip[1], .58) - ny * round} ${beforeTip[0]} ${beforeTip[1]} Q ${tip[0]} ${tip[1]} ${afterTip[0]} ${afterTip[1]} Q ${lerp(tip[0], aPoint[0], .48) - nx * round} ${lerp(tip[1], aPoint[1], .48) - ny * round} ${aPoint[0]} ${aPoint[1]} Z`;
       ribbon.curl.setAttribute('fill', `url(#curl-${(p > .5 ? i : i + 1) % 2 ? 'yellow' : 'white'})`);
       ribbon.curl.setAttribute('d', path); ribbon.shadow.setAttribute('d', path);
-      ribbon.shadow.setAttribute('transform', `translate(${nx * 6},${ny * 6})`);
+      const shadowDistance = 6 + flex * 12;
+      ribbon.shadow.setAttribute('opacity', String(.18 + flex * .10));
+      ribbon.shadow.setAttribute('transform', `translate(${nx * shadowDistance},${ny * shadowDistance})`);
       ribbon.crease.setAttribute('d', `M ${aPoint[0]} ${aPoint[1]} Q ${mid[0] + nx * bend} ${mid[1] + ny * bend} ${bPoint[0]} ${bPoint[1]}`);
       const segments = [
         [[mid[0] + nx * bend, mid[1] + ny * bend], bPoint],
@@ -249,6 +252,7 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
         transition.dragging = false;
         transition.end = commit ? 1 : 0;
         transition.updateUrl = commit;
+        prepareSettlement(transition);
         request();
       }
     };
@@ -297,23 +301,35 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
     // The content region receives focus so PageDown/arrow keys can scroll a long note.
     pages[current].querySelector('.note-content').focus({ preventScroll: true });
   }
+  const peelEase = t => t * t * t * (t * (t * 6 - 15) + 10);
+  function prepareSettlement(t) {
+    t.settleFrom = [...poses];
+    t.settleTo = t.end === 1 ? t.toPoses : t.fromPoses;
+    t.settleProgress = t.progress;
+    t.elapsed = 0;
+    const travel = Math.max(...t.settleTo.map((p, i) => Math.abs(p - poses[i])));
+    const sheets = t.settleTo.filter((p, i) => Math.abs(p - poses[i]) > .001).length;
+    // A deliberate turn, with a little more room when several sheets move together.
+    t.duration = Math.max(400, (1500 + Math.min(2, Math.max(0, sheets - 1)) * 100) * Math.pow(travel, .6));
+  }
   const request = animate(dt => {
     if (!transition) return false;
     const t = transition;
     if (t.dragging) return false;
-    if (!isMotionEnabled()) t.progress = t.end;
-    else t.progress = lerp(t.progress, t.end, 1 - Math.pow(.84, dt));
-    const eased = t.progress * t.progress * (3 - 2 * t.progress);
-    poses = t.fromPoses.map((p, i) => lerp(p, t.toPoses[i], eased));
+    t.elapsed += dt * (1000 / 60);
+    const time = isMotionEnabled() ? clamp(t.elapsed / t.duration, 0, 1) : 1;
+    const eased = peelEase(time);
+    t.progress = lerp(t.settleProgress, t.end, eased);
+    poses = t.settleFrom.map((p, i) => lerp(p, t.settleTo[i], eased));
     render();
-    if (Math.abs(t.end - t.progress) < .001) { complete(t); return false; }
+    if (time === 1) { complete(t); return false; }
     return true;
   });
   function start(index, updateUrl = true, dragging = false) {
     transition = { from: current, to: index, fromPoses: [...poses], toPoses: targetPoses(index), progress: 0, end: 1, updateUrl, dragging };
     pages.forEach(page => setInert(page, true));
     deck.setAttribute('aria-busy', 'true');
-    if (!dragging) request();
+    if (!dragging) { prepareSettlement(transition); request(); }
   }
   function go(key, { updateUrl = true } = {}) {
     const index = keys.indexOf(key);
