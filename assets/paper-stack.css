@@ -81,3 +81,8 @@
 /* Instrument Serif A has an xMin of -18/1000 em. Align the ink,
    compensating at each font size rather than only aligning the text boxes. */
 .note-home-content>.profile-kicker,.note-home-content>h1{text-indent:.018em}
+
+/* Full name and navigation share the top row on the home sheet. */
+.deck-header .deck-brand{font-size:27px;line-height:1;letter-spacing:normal;white-space:nowrap}
+@media(max-width:600px){.deck-header .deck-brand{font-size:22px}.deck-header nav{font-size:11px;gap:10px}}
+@media(max-width:359px){.deck-header{gap:10px}.deck-header .deck-brand{font-size:20px}.deck-header nav{font-size:10px;gap:6px}}
