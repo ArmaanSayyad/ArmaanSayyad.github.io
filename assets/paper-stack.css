@@ -77,3 +77,7 @@
 .note-home-content>.note-intro{line-height:1.4}
 .note-home-content>.note-home-links{margin:12px 0 0}
 @media(max-width:600px){.note-home-content{gap:20px}.note-home-content>.note-home-links{margin-top:8px}}
+
+/* Instrument Serif A has an xMin of -18/1000 em. Align the ink,
+   compensating at each font size rather than only aligning the text boxes. */
+.note-home-content>.profile-kicker,.note-home-content>h1{text-indent:.018em}
