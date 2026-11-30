@@ -76,3 +76,43 @@
 @media(max-width:1000px){.site-header nav{gap:24px}.repo-grid{grid-template-columns:1fr}.repo-card{padding-bottom:12px}.repo-card>p:not(.repo-tag){max-width:650px}.taste-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.taste-intro{gap:30px}.taste-intro .profile-kicker{margin-bottom:0}.taste-intro .profile-lead{font-size:16px}.taste-toolbar{align-items:flex-start;gap:18px}.taste-sample{max-width:190px}.note-content .taste-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.sand .site-header{align-items:flex-start;flex-direction:column;padding:25px 0 9px;gap:12px;min-height:118px}.sand .site-header nav{justify-content:space-between;width:100%;font-size:13px;gap:13px}.site-section{padding:32px 0 55px}.site-section h2{font-size:clamp(48px,12.5vw,70px)}.site-section .profile-lead{font-size:19px}.site-section .about-columns{grid-template-columns:1fr;gap:30px}.work-experiments,.earlier-work{margin-top:45px}.work-experiments>h3{font-size:36px}.repo-grid{gap:24px}.repo-card h4{font-size:23px}.taste-intro{display:block}.taste-intro .profile-kicker{margin-bottom:23px}.taste-intro .profile-lead{font-size:16px;margin-top:24px}.taste-intro .profile-lead br{display:none}.taste-toolbar{display:block;margin-top:26px}.taste-filters{gap:22px;font-size:12px}.taste-sample{text-align:left;max-width:none;margin-top:13px}.taste-grid,.note-content .taste-grid{grid-template-columns:1fr;gap:33px}.taste-category{font-size:9px}.taste-caption h3{font-size:22px}.taste-caption>p:last-child,.note-content .taste-caption>p:last-child{font-size:13px;max-width:none}.taste-open{opacity:1}.note-content .taste-intro h2,.note-content .profile-notes>h2{font-size:46px}.note-page[data-note="taste"] .note-content{bottom:110px}.note-content .taste-intro .profile-lead{font-size:16px}.writing-note summary{grid-template-columns:17px 1fr 15px;gap:12px;padding:24px 0}.writing-note h3{font-size:29px}.writing-note summary p{font-size:14px}.note-body{padding:0 0 25px 29px;font-size:16px}.deck-header nav{gap:24px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.taste-card:hover img{transform:none}}
+
+/* A compact About sheet; its layout stays fixed throughout a peel. */
+.note-page[data-note="about"] .note-content{top:180px;bottom:105px;padding:0 10px 0 0}
+.note-page[data-note="about"] .profile-kicker{margin-bottom:13px}
+.note-page[data-note="about"] .profile-about>h2{font-size:56px;line-height:1.02;margin-bottom:0}
+.note-page[data-note="about"] .profile-about>h2 br{display:none}
+.note-page[data-note="about"] .about-columns{grid-template-columns:minmax(0,1.9fr) minmax(220px,1fr);gap:48px;margin-top:22px}
+.note-page[data-note="about"] .about-columns>div>p{max-width:680px}
+.note-page[data-note="about"] .about-columns>div>p.profile-lead{font-size:20px;line-height:1.4}
+.note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:16px;line-height:1.5;margin-top:11px}
+.note-page[data-note="about"] .about-facts{font-size:14px;line-height:1.5}
+.note-page[data-note="about"] .about-facts>div{padding:12px 0 15px}
+.note-page[data-note="about"] .about-facts dt{margin-bottom:6px}
+.note-page[data-note="about"] .about-facts .profile-socials{font-size:14px;gap:6px}
+@media(min-width:601px) and (max-width:1000px){
+  .note-page[data-note="about"] .note-content{top:170px;bottom:100px}
+  .note-page[data-note="about"] .profile-about>h2{font-size:48px}
+  .note-page[data-note="about"] .about-columns{grid-template-columns:minmax(0,2fr) minmax(170px,1fr);gap:28px;margin-top:18px}
+  .note-page[data-note="about"] .about-columns>div>p.profile-lead{font-size:18px}
+  .note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:15px;line-height:1.45;margin-top:10px}
+}
+@media(max-width:600px){
+  .note-page[data-note="about"] .note-content{top:170px;bottom:140px;padding:0}
+  .note-page[data-note="about"] .profile-kicker{font-size:10px;margin-bottom:8px}
+  .note-page[data-note="about"] .profile-about>h2{font-size:34px;line-height:1.02}
+  .note-page[data-note="about"] .about-columns{grid-template-columns:1fr;gap:14px;margin-top:14px}
+  .note-page[data-note="about"] .about-columns>div>p.profile-lead{font-size:16px;line-height:1.4}
+  .note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:14px;line-height:1.45;margin-top:9px}
+  .note-page[data-note="about"] .about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:12px;line-height:1.4}
+  .note-page[data-note="about"] .about-facts>div{min-width:0;padding:8px 0 0}
+  .note-page[data-note="about"] .about-facts dt{font-size:9px;letter-spacing:.04em;margin-bottom:5px}
+  .note-page[data-note="about"] .about-facts .profile-socials{font-size:12px;flex-direction:column;gap:3px}
+}
+@media(max-width:600px) and (max-height:760px){
+  .note-page[data-note="about"] .note-content{top:152px;bottom:105px}
+  .note-page[data-note="about"] .profile-about>h2{font-size:30px}
+  .note-page[data-note="about"] .about-columns{gap:11px;margin-top:11px}
+  .note-page[data-note="about"] .about-columns>div>p.profile-lead{font-size:14px;line-height:1.4}
+  .note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:13px;line-height:1.4;margin-top:7px}
+}
