@@ -27,6 +27,11 @@
 .note-content .about-facts>div{border-color:#9b864355}
 .deck-header{position:absolute;left:var(--gutter);right:var(--gutter);top:29px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:25px;pointer-events:none}
 .deck-brand{font-family:'Instrument Serif',Georgia,serif;font-size:37px;letter-spacing:-.035em;pointer-events:auto}
+.brand-spacer{visibility:hidden;pointer-events:none}
+/* Home owns its identity; the persistent desktop header owns navigation only.
+   Invisible layout space keeps both headers in their existing positions. */
+@media(min-width:601px){.home-sheet-header nav{visibility:hidden}}
+@media(max-width:600px){.deck-header:not(.home-sheet-header){display:none}}
 .deck-header nav{display:flex;align-items:center;gap:35px;pointer-events:auto;font-size:15px}
 .deck-header nav a{display:flex;align-items:center;min-height:44px}
 .deck-header nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:7px}

@@ -7,9 +7,7 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
   const pages = [...deck.querySelectorAll('.note-page')];
   const keys = pages.map(page => page.dataset.note);
   const names = keys.map(key => key[0].toUpperCase() + key.slice(1));
-  const brand = deck.querySelector('.deck-brand');
-  const headerNav = deck.querySelector('.deck-header nav');
-  const homeContent = pages[0].querySelector('.note-content');
+  const homeHeader = pages[0].querySelector('.home-sheet-header');
   const drawing = deck.querySelector('.stack-folds');
   const previous = deck.querySelector('.previous-corners');
   const next = deck.querySelector('.next-corners');
@@ -136,18 +134,6 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
       .concat(values.map((_, i) => i).filter(i => values[i] >= .5).reverse());
   }
   function render() {
-    // Home's identity and text share the visible sheet pose, in either direction.
-    // No final-page class or separate CSS transition can delay the header's fade.
-    const reveal = 1 - clamp(poses[0] / .65, 0, 1);
-    const homeOpacity = reveal * reveal * (3 - 2 * reveal);
-    brand.style.opacity = homeContent.style.opacity = String(homeOpacity);
-    brand.style.visibility = homeOpacity === 0 ? 'hidden' : 'visible';
-    brand.inert = Boolean(transition) || current !== 0;
-    brand.setAttribute('aria-hidden', String(brand.inert));
-    // On phones the Home-only header keeps its original position while fading.
-    headerNav.style.opacity = String(w <= 600 ? homeOpacity : 1);
-    headerNav.style.visibility = w <= 600 ? brand.style.visibility : 'visible';
-    headerNav.inert = w <= 600 && homeOpacity === 0;
     // Switch overlap only when a face turns edge-on. Never detach the captured grip.
     const order = stackOrder(poses), signature = order.join(',');
     if (renderedOrder !== signature) {
@@ -161,6 +147,8 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
       pages[i].style.clipPath = polygon.length >= 3 ? `polygon(${polygon.map(v => `${v[0]}px ${v[1]}px`).join(',')})` : 'polygon(0 0,0 0,0 0)';
       pages[i].dataset.peel = p.toFixed(6);
       pages[i].querySelector('.note-content').style.visibility = p > .995 ? 'hidden' : 'visible';
+      // The identity is printed on Home and is clipped by that sheet, like its text.
+      if (i === 0) homeHeader.style.visibility = pages[i].querySelector('.note-content').style.visibility;
       const ribbon = ribbons[i];
       ribbon.group.style.display = shape.path ? '' : 'none';
       if (!shape.path) continue;
