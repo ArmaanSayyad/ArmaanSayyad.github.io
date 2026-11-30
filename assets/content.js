@@ -16,10 +16,10 @@
       ['https://huggingface.co/datasets/Salesforce/lalm-judge-validation-full-duplex', 'Dataset ↗'],
       ['https://voice.agentforce.com/voice-quality', 'Voice scorecard ↗']
     ] },
-    { date: '2025-08', label: 'Aug 2025', name: 'UpAhead', url: 'https://www.linkedin.com/in/armaansayyad/details/experience/', artifacts: [['https://armaansayyad.github.io/#work', 'Web & mobile app ↗']] },
-    { date: '2025-05', label: 'May 2025', name: 'Stackgen', url: 'https://www.linkedin.com/in/armaansayyad/details/experience/', artifacts: [['https://pypi.org/project/tracenet/', 'Tracenet ↗'], ['https://www.npmjs.com/package/@stackgen-ai/tracenet', 'npm package ↗']] },
+    { date: '2025-08', label: 'Aug 2025', name: 'UpAhead', url: 'https://upahead.online/', artifacts: [['https://upahead.online/', 'Web & mobile app ↗']] },
+    { date: '2025-05', label: 'May 2025', name: 'Stackgen', url: 'https://stackgen.com/', artifacts: [['https://pypi.org/project/tracenet/', 'Tracenet ↗'], ['https://www.npmjs.com/package/@stackgen-ai/tracenet', 'npm package ↗']] },
     { date: '2024-08', label: 'Aug 2024', name: 'Senegal Huntress', url: 'https://www.linkedin.com/in/armaansayyad/details/experience/', artifacts: [['https://www.purdue.edu/undergrad-research/conferences/fall/archive/documents/FallExpo_Abstracts2024.pdf#page=39', 'Wildlife keypoints ↗']] },
-    { date: '2024-08', label: 'Aug 2024', name: 'Syngenta', url: 'https://www.linkedin.com/in/armaansayyad/details/experience/', artifacts: [['https://armaansayyad.github.io/#work', 'Seed placement ↗']] },
+    { date: '2024-08', label: 'Aug 2024', name: 'Syngenta', url: 'https://www.syngenta.com/', artifacts: [['https://armaansayyad.github.io/#work', 'Seed placement ↗']] },
     { date: '2024-05', label: 'May 2024', name: 'Seranai', url: 'https://www.linkedin.com/in/armaansayyad/details/experience/', artifacts: [['https://www.linkedin.com/in/armaansayyad/details/experience/', 'AskObi ↗']] },
     { date: '2024-01', label: 'Jan 2024', name: 'Purdue Dining', url: 'https://www.linkedin.com/in/armaansayyad/details/experience/', artifacts: [] },
     { date: '2024-01', label: 'Jan 2024', name: 'HUMN Capital', url: 'https://www.linkedin.com/in/armaansayyad/details/experience/', artifacts: [['https://datamine.purdue.edu/wp-content/uploads/2024/07/TDM_Symposium2024_Poster_HUMN_Capital.pdf', 'Symposium poster ↗']] },
