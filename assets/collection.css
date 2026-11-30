@@ -125,30 +125,42 @@
 .work-timeline-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
 .work-timeline-heading h3{font-family:'Instrument Serif',Georgia,serif;font-size:25px;font-weight:400;line-height:1.1;letter-spacing:normal;margin:0}
 .work-timeline-heading>span{font-size:10px;line-height:1.4;color:#665a3f;white-space:nowrap}
-.work-milestones{list-style:none;margin:0 0 0 54px;padding:0;border-left:1px solid #a89562}
+.work-milestones{list-style:none;margin:0 0 0 60px;padding:0;border-left:1px solid #a89562}
 .work-milestones>li{position:relative;min-width:0;padding:0 0 clamp(1px,calc((100svh - 720px)/11),17px) 17px}
 .work-milestones>li:last-child{padding-bottom:0}
 .work-milestones>li:before{content:'';position:absolute;top:6px;left:-3px;width:5px;height:5px;border-radius:50%;background:#211e16}
-.work-milestones time{position:absolute;right:calc(100% + 12px);top:1px;width:43px;font-size:10px;line-height:1.3;color:#665a3f;text-align:right;white-space:nowrap}
+.work-milestones time{position:absolute;right:calc(100% + 12px);top:1px;width:52px;font-size:10px;line-height:1.3;color:#665a3f;text-align:right;white-space:nowrap}
 .work-milestone-title{display:block;font-family:'Instrument Serif',Georgia,serif;font-size:16px;font-weight:400;line-height:1.15;overflow-wrap:anywhere}
 .work-milestone-title>span{font-family:'DM Sans',Arial,sans-serif;font-size:10px;color:#665a3f}
 .work-milestone-artifacts{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:1px}
 .work-milestone-artifacts a{font-size:11px;font-style:italic;line-height:1.35;color:#665a3f;overflow-wrap:anywhere}
 .work-timeline a:hover{text-decoration:underline;text-underline-offset:3px}
-.note-page[data-note="work"] .note-content{top:126px;max-width:1160px;padding-top:0}
-.note-page[data-note="work"] .work-main{padding-top:119px}
-.note-page[data-note="work"] .work-timeline{padding-top:8px}
+.note-page[data-note="work"] .note-content{top:220px;right:calc(var(--gutter) + clamp(340px,28vw,400px) + 60px);max-width:none;padding-top:25px}
+.note-page[data-note="work"] .profile-work{display:block}
+.note-page[data-note="work"] .work-main{padding-top:0}
+.note-page[data-note="work"]>.work-timeline{position:absolute;top:85px;bottom:clamp(145px,20svh,200px);right:var(--gutter);width:clamp(340px,28vw,400px);padding-top:8px;z-index:1;display:flex;flex-direction:column}
+.note-page[data-note="work"]>.work-timeline .work-timeline-heading{margin-bottom:18px}
+.note-page[data-note="work"]>.work-timeline .work-timeline-heading h3{font-size:30px}
+.note-page[data-note="work"]>.work-timeline .work-timeline-heading>span{font-size:11px}
+.note-page[data-note="work"]>.work-timeline .work-milestones{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:3px}
+.note-page[data-note="work"]>.work-timeline .work-milestones>li{padding-bottom:0}
+.note-page[data-note="work"]>.work-timeline .work-milestone-title{font-size:clamp(20px,2.7svh,25px)}
+.note-page[data-note="work"]>.work-timeline .work-milestone-artifacts{margin-top:2px;gap:2px 12px}
+.note-page[data-note="work"]>.work-timeline .work-milestone-artifacts a{font-size:clamp(12px,1.6svh,14px)}
+.note-page[data-note="work"]>.work-timeline time{font-size:clamp(11px,1.3svh,12px);top:3px}
+/* The final title turns inward before reaching the folded corner stack. */
+.note-page[data-note="work"]>.work-timeline .work-milestones>li:last-child .work-milestone-title{max-width:135px}
 .profile-work .repo-grid{grid-template-columns:1fr}
-@media(min-width:961px) and (max-width:1100px){.profile-work{grid-template-columns:minmax(0,1fr) 280px;column-gap:38px}}
+@media(min-width:961px) and (max-width:1100px){.profile-work{grid-template-columns:minmax(0,1fr) 280px;column-gap:38px}.note-page[data-note="work"] .note-content{right:calc(var(--gutter) + 340px + 38px)}}
 @media(max-width:960px){
-  .profile-work{display:flex;flex-direction:column}
+  .profile-work,.note-page[data-note="work"] .profile-work{display:flex;flex-direction:column}
   .profile-work .work-main{display:contents}
   .profile-work .work-timeline{position:static;order:1;width:100%;max-width:400px;margin:35px 0 40px;padding:0}
   .profile-work .project-list{order:2;width:100%}
   .profile-work .work-experiments{order:3;width:100%}
   .profile-work .earlier-work{order:4;width:100%}
   .work-milestones>li{padding-bottom:18px}
-  .note-page[data-note="work"] .note-content{top:220px;padding-top:25px}
+  .note-page[data-note="work"] .note-content{top:220px;right:var(--gutter);padding-top:25px}
 }
 @media(max-width:600px){
   .note-page[data-note="work"] .note-content{top:190px;padding-top:15px}

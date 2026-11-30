@@ -18,6 +18,9 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
     if (!e.metaKey && !e.ctrlKey && !e.altKey && ['Tab', 'Enter', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) deck.classList.add('keyboard-navigation');
   }, true);
   for (const key of keys.filter(key => key !== 'home')) deck.querySelector(`[data-note-content="${key}"]`).innerHTML = window.portfolioContent[key]();
+  const workPage = deck.querySelector('[data-note="work"]');
+  const workProfile = workPage.querySelector('.profile-work');
+  const workTimeline = workPage.querySelector('.work-timeline');
   const ribbons = pages.map((page, i) => {
     page.style.zIndex = String(20 - i);
     const content = page.querySelector('.note-content');
@@ -374,6 +377,10 @@ window.createPaperStack = ({ animate, isMotionEnabled }) => {
     const rect = deck.getBoundingClientRect();
     const oldW = w, oldH = h;
     w = rect.width; h = rect.height; geom = geometry();
+    // On desktop the rail uses the sheet's height independently of the Work scroll area.
+    // Return it to reading flow on smaller screens; moving the same node retains its links.
+    const timelineParent = w > 960 ? workPage : workProfile;
+    if (workTimeline.parentElement !== timelineParent) timelineParent.append(workTimeline);
     layouts.clear();
     if (transition) {
       planes = planes.map(p => normalPlane(p.a * oldW / w, p.b * oldH / h, p.limit));
