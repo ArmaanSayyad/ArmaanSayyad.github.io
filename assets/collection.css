@@ -44,7 +44,7 @@
 .taste-intro h2 em{font-weight:400}
 .taste-intro .profile-lead{font-size:18px;max-width:350px;line-height:1.65;padding-bottom:5px}
 .taste-toolbar{margin:44px 0 27px;display:flex;align-items:center;justify-content:space-between;gap:25px;border-bottom:1px solid #9d957c66;padding-bottom:15px}
-.taste-filters{display:flex;gap:23px;font-size:13px;align-items:center}
+.taste-filters{display:flex;flex-wrap:wrap;gap:0 23px;font-size:13px;align-items:center}
 .taste-filters button{min-height:44px;white-space:nowrap;color:#6c685a}
 .taste-filters button[aria-pressed="true"]{color:#24251d;text-decoration:underline;text-underline-offset:7px}
 .taste-filters span{font-size:9px;margin-left:4px;color:#817c6d;vertical-align:super}
