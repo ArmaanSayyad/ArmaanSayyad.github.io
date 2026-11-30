@@ -92,3 +92,9 @@
 @media(max-width:359px){.deck-header .deck-brand{font-size:20px}.deck-header nav{font-size:11px;gap:16px}}
 
 @media(min-width:701px) and (max-width:900px){.deck-header .deck-brand{font-size:22px}}
+
+/* Preserve the hero's position from before the collection line moved to the header. */
+.paper-stack .note-home-content{padding-top:89.75px}
+@media(max-width:700px){.note-home-content{top:126px}}
+@media(max-width:600px){.note-home-content{top:108px}.paper-stack .note-home-content{padding-top:79.5px}}
+@media(max-width:329px){.paper-stack .note-home-content{padding-top:107px}}
