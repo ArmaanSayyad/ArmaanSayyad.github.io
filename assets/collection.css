@@ -38,11 +38,11 @@
 .note-body p+p{margin-top:17px}
 .note-body .note-draft-label{font-size:11px;color:#77715f;letter-spacing:.03em}
 .profile-notes .notes-writing-link{margin-top:32px}
-.taste-intro{display:grid;grid-template-columns:1.2fr 1fr;column-gap:7%;align-items:end}
+.taste-intro{display:grid;grid-template-columns:1fr 1.25fr;column-gap:5%;align-items:end}
 .taste-intro .profile-kicker{grid-column:1/-1}
 .taste-intro h2{margin-bottom:0}
 .taste-intro h2 em{font-weight:400}
-.taste-intro .profile-lead{font-size:18px;max-width:350px;line-height:1.65;padding-bottom:5px}
+.taste-intro .profile-lead{font-size:18px;max-width:520px;line-height:1.65;padding-bottom:5px}
 .taste-toolbar{margin:44px 0 27px;display:flex;align-items:center;justify-content:space-between;gap:25px;border-bottom:1px solid #9d957c66;padding-bottom:15px}
 .taste-filters{display:flex;flex-wrap:wrap;gap:0 23px;font-size:13px;align-items:center}
 .taste-filters button{min-height:44px;white-space:nowrap;color:#6c685a}
@@ -78,7 +78,7 @@
 @media(prefers-reduced-motion:reduce){.taste-card:hover img{transform:none}}
 
 /* A compact About sheet; its layout stays fixed throughout a peel. */
-.note-page[data-note="about"] .note-content{top:180px;bottom:105px;padding:0 10px 0 0}
+.note-page[data-note="about"] .note-content{top:180px;bottom:80px;padding:0 10px 0 0}
 .note-page[data-note="about"] .profile-kicker{margin-bottom:13px}
 .note-page[data-note="about"] .profile-about>h2{font-size:56px;line-height:1.02;margin-bottom:0}
 .note-page[data-note="about"] .profile-about>h2 br{display:none}
@@ -98,21 +98,22 @@
   .note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:15px;line-height:1.45;margin-top:10px}
 }
 @media(max-width:600px){
-  .note-page[data-note="about"] .note-content{top:170px;bottom:140px;padding:0}
+  .note-page[data-note="about"] .note-content{top:170px;bottom:80px;padding:0}
   .note-page[data-note="about"] .profile-kicker{font-size:10px;margin-bottom:8px}
   .note-page[data-note="about"] .profile-about>h2{font-size:34px;line-height:1.02}
   .note-page[data-note="about"] .about-columns{grid-template-columns:1fr;gap:14px;margin-top:14px}
   .note-page[data-note="about"] .about-columns>div>p.profile-lead{font-size:16px;line-height:1.4}
   .note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:14px;line-height:1.45;margin-top:9px}
-  .note-page[data-note="about"] .about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:12px;line-height:1.4}
+  .note-page[data-note="about"] .about-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:12px;line-height:1.4}
   .note-page[data-note="about"] .about-facts>div{min-width:0;padding:8px 0 0}
   .note-page[data-note="about"] .about-facts dt{font-size:9px;letter-spacing:.04em;margin-bottom:5px}
-  .note-page[data-note="about"] .about-facts .profile-socials{font-size:12px;flex-direction:column;gap:3px}
+  .note-page[data-note="about"] .about-facts>div:last-child{grid-column:1/-1;max-width:calc(100% - 115px);padding-top:0;border-top:0}
+  .note-page[data-note="about"] .about-facts .profile-socials{font-size:12px;flex-direction:row;gap:14px}
 }
 @media(max-width:600px) and (max-height:760px){
-  .note-page[data-note="about"] .note-content{top:152px;bottom:105px}
+  .note-page[data-note="about"] .note-content{top:152px;bottom:80px}
   .note-page[data-note="about"] .profile-about>h2{font-size:30px}
   .note-page[data-note="about"] .about-columns{gap:11px;margin-top:11px}
   .note-page[data-note="about"] .about-columns>div>p.profile-lead{font-size:14px;line-height:1.4}
-  .note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:13px;line-height:1.4;margin-top:7px}
+  .note-page[data-note="about"] .about-columns>div>p:not(.profile-lead){font-size:12px;line-height:1.4;margin-top:7px}
 }
